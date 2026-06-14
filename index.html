@@ -1,326 +1,301 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Org Plant 🌱 — Agrinho</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
 
-  <body>
-    <!-- ===================== TOPO DA PÁGINA ===================== -->
-    <header class="site-header">
-      <div class="header-brand">
-        <span class="brand-icon">🌿</span>
-        <h1 class="brand-title">Org Plant</h1>
-        <span class="brand-subtitle">Sua fazenda organizada!</span>
-      </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Org Plant 🌱 — Agrinho</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
 
-      <div class="header-controls">
-        <!-- Campo de nome do produtor -->
-        <div class="producer-input-wrap">
-          <label for="producerName">👨‍🌾 Seu nome:</label>
-          <input
-            type="text"
-            id="producerName"
-            placeholder="Ex: João da Terra"
-            maxlength="24"
-            autocomplete="off"
-          />
-        </div>
-
-        <!-- Botão dark mode -->
-        <button class="btn-icon" id="toggleDark" title="Alternar Modo Escuro" aria-label="Alternar modo escuro">
-          🌙
-        </button>
-
-        <!-- Botão aumentar fonte -->
-        <button class="btn-icon" id="toggleFont" title="Aumentar Fonte" aria-label="Alternar tamanho da fonte">
-          🔤
-        </button>
-      </div>
-    </header>
-
-    <!-- ===================== MENSAGEM DE BOAS-VINDAS ===================== -->
-    <div class="welcome-banner" id="welcomeBanner" aria-live="polite">
-      🌻 Olá, <strong id="welcomeName">Produtor</strong>! Bem-vindo à sua fazenda digital.
+<body>
+  <!-- ===================== TOPO DA PÁGINA ===================== -->
+  <header class="site-header">
+    <div class="header-brand">
+      <span class="brand-icon">🌿</span>
+      <h1 class="brand-title">Org Plant</h1>
+      <span class="brand-subtitle">Sua fazenda organizada!</span>
     </div>
 
-    <!-- ===================== LAYOUT PRINCIPAL ===================== -->
-    <div class="app-shell">
+    <div class="header-controls">
+      <!-- Campo de nome do produtor -->
+      <div class="producer-input-wrap">
+        <label for="producerName">👨‍🌾 Seu nome:</label>
+        <input type="text" id="producerName" placeholder="Ex: João da Terra" maxlength="24" autocomplete="off" />
+      </div>
 
-      <!-- NAVEGAÇÃO LATERAL / ABAS -->
-      <nav class="sidebar" aria-label="Menu principal">
-        <button
-          class="nav-btn active"
-          data-tab="terreno"
-          aria-selected="true"
-          role="tab"
-        >
-          <span class="nav-icon">🗺️</span>
-          <span class="nav-label">Meu Terreno</span>
-        </button>
+      <!-- Botão dark mode -->
+      <button class="btn-icon" id="toggleDark" title="Alternar Modo Escuro" aria-label="Alternar modo escuro">
+        🌙
+      </button>
 
-        <button
-          class="nav-btn"
-          data-tab="clima"
-          aria-selected="false"
-          role="tab"
-        >
-          <span class="nav-icon">🌤️</span>
-          <span class="nav-label">Clima</span>
-        </button>
+      <!-- Botão aumentar fonte -->
+      <button class="btn-icon" id="toggleFont" title="Aumentar Fonte" aria-label="Alternar tamanho da fonte">
+        🔤
+      </button>
+    </div>
+  </header>
 
-        <button
-          class="nav-btn"
-          data-tab="mercado"
-          aria-selected="false"
-          role="tab"
-        >
-          <span class="nav-icon">💰</span>
-          <span class="nav-label">Mercado</span>
-        </button>
+  <!-- ===================== MENSAGEM DE BOAS-VINDAS ===================== -->
+  <div class="welcome-banner" id="welcomeBanner" aria-live="polite">
+    🌻 Olá, <strong id="welcomeName">Produtor</strong>! Bem-vindo à sua fazenda digital.
+  </div>
 
-        <!-- Estatísticas rápidas no sidebar -->
-        <div class="sidebar-stats">
-          <div class="stat-card">
-            <span class="stat-icon">🌱</span>
-            <div>
-              <p class="stat-value" id="statPlanted">0</p>
-              <p class="stat-label">Plantados</p>
+  <!-- ===================== LAYOUT PRINCIPAL ===================== -->
+  <div class="app-shell">
+
+    <!-- NAVEGAÇÃO LATERAL / ABAS -->
+    <nav class="sidebar" aria-label="Menu principal">
+      <button class="nav-btn active" data-tab="terreno" aria-selected="true" role="tab">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-label">Meu Terreno</span>
+      </button>
+
+      <button class="nav-btn" data-tab="clima" aria-selected="false" role="tab">
+        <span class="nav-icon">🌤️</span>
+        <span class="nav-label">Clima</span>
+      </button>
+
+      <button class="nav-btn" data-tab="mercado" aria-selected="false" role="tab">
+        <span class="nav-icon">💰</span>
+        <span class="nav-label">Mercado</span>
+      </button>
+
+      <!-- Estatísticas rápidas no sidebar -->
+      <div class="sidebar-stats">
+        <div class="stat-card">
+          <span class="stat-icon">🌱</span>
+          <div>
+            <p class="stat-value" id="statPlanted">0</p>
+            <p class="stat-label">Plantados</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-icon">🟫</span>
+          <div>
+            <p class="stat-value" id="statEmpty">25</p>
+            <p class="stat-label">Vazios</p>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
+    <main class="content-area" id="mainContent">
+
+      <!-- ===== ABA 1: MEU TERRENO ===== -->
+      <section class="tab-panel active" id="tab-terreno" role="tabpanel" aria-label="Meu Terreno">
+        <div class="panel-header">
+          <h2>🗺️ Meu Terreno</h2>
+          <p class="panel-desc">Selecione uma planta e clique nos lotes para plantar!</p>
+        </div>
+
+        <!-- Inventário de plantas -->
+        <div class="inventory-bar" role="group" aria-label="Inventário de plantas">
+          <p class="inventory-title">🌿 Inventário:</p>
+          <div class="inventory-items">
+            <button class="plant-btn" data-plant="milho" data-name="Milho">
+              <img src="assets/milho.jpg" alt="Milho" class="plant-icon">
+              <span>Milho</span>
+            </button>
+            <button class="plant-btn" data-plant="tomate" data-name="Tomate">
+              <img src="assets/tomate.jpg" alt="Tomate" class="plant-icon">
+              <span>Tomate</span>
+            </button>
+            <button class="plant-btn" data-plant="morango" data-name="Morango">
+              <img src="assets/morango.png" alt="Morango" class="plant-icon">
+              <span>Morango</span>
+              <button class="plant-btn" data-plant="cenoura" data-name="Cenoura">
+                <img src="assets/cenoura.jpg" alt="Cenoura" class="plant-icon">
+                <span>Cenoura</span>
+              </button>
+              <button class="plant-btn" data-plant="soja" data-name="Soja">
+                <img src="assets/soja.png" alt="Soja" class="plant-icon">
+                <span>Soja</span>
+              </button>
+              <button class="plant-btn" data-plant="feijao" data-name="Feijão">
+                <img src="assets/feijao.jpg" alt="Feijão" class="plant-icon">
+                <span>Feijão</span>
+            </button>
+          </div>
+          <button class="btn-secondary" id="clearFieldBtn" title="Limpar todos os lotes">
+            🧹 Limpar Tudo
+          </button>
+        </div>
+
+        <!-- Grade de lotes (gerada via JS) -->
+        <div class="field-grid" id="fieldGrid" aria-label="Grade de lotes de terra" role="grid">
+          <!-- Lotes inseridos via JavaScript -->
+        </div>
+
+        <p class="planted-counter">
+          🌱 Lotes plantados: <strong id="plantedCount">0</strong> / 25
+        </p>
+      </section>
+
+      <!-- ===== ABA 2: CLIMA ===== -->
+      <section class="tab-panel" id="tab-clima" role="tabpanel" aria-label="Clima Inteligente">
+        <div class="panel-header">
+          <h2>🌤️ Clima Inteligente</h2>
+          <p class="panel-desc">Informe seus dados de plantio e receba alertas climáticos personalizados.</p>
+        </div>
+
+        <!-- Formulário de clima -->
+        <form class="weather-form" id="weatherForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cropSelect">🌿 Cultura plantada:</label>
+              <select id="cropSelect">
+                <option value="Milho">🌽 Milho</option>
+                <option value="Tomate">🍅 Tomate</option>
+                <option value="Morango">🍓 Morango</option>
+                <option value="Cenoura">🥕 Cenoura</option>
+                <option value="Soja">🌱 Soja</option>
+                <option value="Feijão">🫘 Feijão</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="plantingDate">📅 Data do 
+                plantio:</label>
+              <input type="date" id="plantingDate" />
+            </div>
+
+            <div class="form-group">
+              <label for="regionSelect">📍 Região:</label>
+              <select id="regionSelect">
+                <option value="sul">Sul do Brasil</option>
+                <option value="sudeste">Sudeste</option>
+                <option value="centro">Centro-Oeste</option>
+                <option value="nordeste">Nordeste</option>
+                <option value="norte">Norte</option>
+              </select>
             </div>
           </div>
-          <div class="stat-card">
-            <span class="stat-icon">🟫</span>
-            <div>
-              <p class="stat-value" id="statEmpty">25</p>
-              <p class="stat-label">Vazios</p>
+
+          <button type="submit" class="btn-primary" id="getWeatherBtn">
+            🔍 Verificar Previsão
+          </button>
+        </form>
+
+        <!-- Resultado do clima -->
+        <div class="weather-result" id="weatherResult" hidden aria-live="polite">
+          <!-- Preenchido via JS -->
+        </div>
+
+        <!-- Cards informativos fixos -->
+        <div class="weather-tips-grid">
+          <article class="tip-card tip-sun">
+            <span class="tip-icon">☀️</span>
+            <h3>Temperatura</h3>
+            <p>Média regional de <strong>24°C</strong>. Condições favoráveis para a maioria das culturas.</p>
+          </article>
+          <article class="tip-card tip-rain">
+            <span class="tip-icon">🌧️</span>
+            <h3>Precipitação</h3>
+            <p>Previsão de <strong>80mm</strong> nos próximos 15 dias. Irrigação reduzida recomendada.</p>
+          </article>
+          <article class="tip-card tip-wind">
+            <span class="tip-icon">💨</span>
+            <h3>Vento</h3>
+            <p>Ventos moderados de <strong>18 km/h</strong>. Atenção a culturas altas como milho.</p>
+          </article>
+          <article class="tip-card tip-humidity">
+            <span class="tip-icon">💧</span>
+            <h3>Umidade</h3>
+            <p>Umidade do solo em <strong>65%</strong>. Nível ideal para plantio e desenvolvimento.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== ABA 3: MERCADO ===== -->
+      <section class="tab-panel" id="tab-mercado" role="tabpanel" aria-label="Mercado e Preços">
+        <div class="panel-header panel-header-mercado">
+          <div>
+            <h2>💰 Mercado e Preços</h2>
+            <p class="panel-desc">Preços simulados do mercado e calculadora de lucro estimado.</p>
+          </div>
+          <button class="btn-secondary" id="refreshPricesBtn">
+            🔄 Atualizar Preços
+          </button>
+        </div>
+
+        <!-- Tabela de preços -->
+        <div class="table-wrap">
+          <table class="price-table" aria-label="Tabela de preços de mercado">
+            <thead>
+              <tr>
+                <th scope="col">Cultura</th>
+                <th scope="col">Preço / Saca (R$)</th>
+                <th scope="col">Variação</th>
+                <th scope="col">Tendência</th>
+              </tr>
+            </thead>
+            <tbody id="priceTableBody">
+              <!-- Preenchido via JS com mock data -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Calculadora de lucro -->
+        <div class="profit-calculator">
+          <h3>🧮 Calculadora de Lucro</h3>
+          <div class="calc-form">
+            <div class="form-group">
+              <label for="calcCrop">Cultura:</label>
+              <select id="calcCrop">
+                <option value="Milho">🌽 Milho</option>
+                <option value="Tomate">🍅 Tomate</option>
+                <option value="Morango">🍓 Morango</option>
+                <option value="Cenoura">🥕 Cenoura</option>
+                <option value="Girassol">🌻 Girassol</option>
+                <option value="Feijão">🫘 Feijão</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="calcBags">Sacas colhidas (estimativa):</label>
+              <input type="number" id="calcBags" placeholder="Ex: 200" min="0" max="99999" />
+            </div>
+            <div class="form-group">
+              <label for="calcCost">Custo total (R$):</label>
+              <input type="number" id="calcCost" placeholder="Ex: 5000" min="0" />
+            </div>
+          </div>
+
+          <div class="profit-result" id="profitResult" aria-live="polite">
+            <div class="profit-card">
+              <span class="profit-label">Receita Bruta</span>
+              <span class="profit-value" id="grossRevenue">R$ 0,00</span>
+            </div>
+            <div class="profit-card">
+              <span class="profit-label">Custos</span>
+              <span class="profit-value cost" id="totalCost">R$ 0,00</span>
+            </div>
+            <div class="profit-card highlight">
+              <span class="profit-label">💵 Lucro Líquido</span>
+              <span class="profit-value" id="netProfit">R$ 0,00</span>
             </div>
           </div>
         </div>
-      </nav>
+      </section>
 
-      <!-- ÁREA DE CONTEÚDO PRINCIPAL -->
-      <main class="content-area" id="mainContent">
+    </main>
+  </div>
 
-        <!-- ===== ABA 1: MEU TERRENO ===== -->
-        <section class="tab-panel active" id="tab-terreno" role="tabpanel" aria-label="Meu Terreno">
-          <div class="panel-header">
-            <h2>🗺️ Meu Terreno</h2>
-            <p class="panel-desc">Selecione uma planta e clique nos lotes para plantar!</p>
-          </div>
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="site-footer">
+    <p>
+      🌱 <strong>Org Plant</strong> — Projeto Agrinho &nbsp;|&nbsp;
+      Desenvolvido com 💚 para o produtor rural brasileiro
+    </p>
+  </footer>
 
-          <!-- Inventário de plantas -->
-          <div class="inventory-bar" role="group" aria-label="Inventário de plantas">
-            <p class="inventory-title">🌿 Inventário:</p>
-            <div class="inventory-items">
-              <button class="plant-btn active-plant" data-plant="🌽" data-name="Milho">
-                🌽 <span>Milho</span>
-              </button>
-              <button class="plant-btn" data-plant="🍅" data-name="Tomate">
-                🍅 <span>Tomate</span>
-              </button>
-              <button class="plant-btn" data-plant="🍓" data-name="Morango">
-                🍓 <span>Morango</span>
-              </button>
-              <button class="plant-btn" data-plant="🥕" data-name="Cenoura">
-                🥕 <span>Cenoura</span>
-              </button>
-              <button class="plant-btn" data-plant="🌻" data-name="Girassol">
-                🌻 <span>Girassol</span>
-              </button>
-              <button class="plant-btn" data-plant="🫘" data-name="Feijão">
-                🫘 <span>Feijão</span>
-              </button>
-            </div>
-            <button class="btn-secondary" id="clearFieldBtn" title="Limpar todos os lotes">
-              🧹 Limpar Tudo
-            </button>
-          </div>
+  
+  <script src="js/clima.js"></script>
+</body>
 
-          <!-- Grade de lotes (gerada via JS) -->
-          <div class="field-grid" id="fieldGrid" aria-label="Grade de lotes de terra" role="grid">
-            <!-- Lotes inseridos via JavaScript -->
-          </div>
-
-          <p class="planted-counter">
-            🌱 Lotes plantados: <strong id="plantedCount">0</strong> / 25
-          </p>
-        </section>
-
-        <!-- ===== ABA 2: CLIMA ===== -->
-        <section class="tab-panel" id="tab-clima" role="tabpanel" aria-label="Clima Inteligente">
-          <div class="panel-header">
-            <h2>🌤️ Clima Inteligente</h2>
-            <p class="panel-desc">Informe seus dados de plantio e receba alertas climáticos personalizados.</p>
-          </div>
-
-          <!-- Formulário de clima -->
-          <form class="weather-form" id="weatherForm" novalidate>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="cropSelect">🌿 Cultura plantada:</label>
-                <select id="cropSelect">
-                  <option value="Milho">🌽 Milho</option>
-                  <option value="Tomate">🍅 Tomate</option>
-                  <option value="Morango">🍓 Morango</option>
-                  <option value="Cenoura">🥕 Cenoura</option>
-                  <option value="Girassol">🌻 Girassol</option>
-                  <option value="Feijão">🫘 Feijão</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="plantingDate">📅 Data do plantio:</label>
-                <input type="date" id="plantingDate" />
-              </div>
-
-              <div class="form-group">
-                <label for="regionSelect">📍 Região:</label>
-                <select id="regionSelect">
-                  <option value="sul">Sul do Brasil</option>
-                  <option value="sudeste">Sudeste</option>
-                  <option value="centro">Centro-Oeste</option>
-                  <option value="nordeste">Nordeste</option>
-                  <option value="norte">Norte</option>
-                </select>
-              </div>
-            </div>
-
-            <button type="submit" class="btn-primary" id="getWeatherBtn">
-              🔍 Verificar Previsão
-            </button>
-          </form>
-
-          <!-- Resultado do clima -->
-          <div class="weather-result" id="weatherResult" hidden aria-live="polite">
-            <!-- Preenchido via JS -->
-          </div>
-
-          <!-- Cards informativos fixos -->
-          <div class="weather-tips-grid">
-            <article class="tip-card tip-sun">
-              <span class="tip-icon">☀️</span>
-              <h3>Temperatura</h3>
-              <p>Média regional de <strong>24°C</strong>. Condições favoráveis para a maioria das culturas.</p>
-            </article>
-            <article class="tip-card tip-rain">
-              <span class="tip-icon">🌧️</span>
-              <h3>Precipitação</h3>
-              <p>Previsão de <strong>80mm</strong> nos próximos 15 dias. Irrigação reduzida recomendada.</p>
-            </article>
-            <article class="tip-card tip-wind">
-              <span class="tip-icon">💨</span>
-              <h3>Vento</h3>
-              <p>Ventos moderados de <strong>18 km/h</strong>. Atenção a culturas altas como milho.</p>
-            </article>
-            <article class="tip-card tip-humidity">
-              <span class="tip-icon">💧</span>
-              <h3>Umidade</h3>
-              <p>Umidade do solo em <strong>65%</strong>. Nível ideal para plantio e desenvolvimento.</p>
-            </article>
-          </div>
-        </section>
-
-        <!-- ===== ABA 3: MERCADO ===== -->
-        <section class="tab-panel" id="tab-mercado" role="tabpanel" aria-label="Mercado e Preços">
-          <div class="panel-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-            <div>
-              <h2>💰 Mercado e Preços</h2>
-              <p class="panel-desc">Preços simulados do mercado e calculadora de lucro estimado.</p>
-            </div>
-            <button class="btn-secondary" id="refreshPricesBtn">
-              🔄 Atualizar Preços
-            </button>
-          </div>
-
-          <!-- Tabela de preços -->
-          <div class="table-wrap">
-            <table class="price-table" aria-label="Tabela de preços de mercado">
-              <thead>
-                <tr>
-                  <th scope="col">Cultura</th>
-                  <th scope="col">Preço / Saca (R$)</th>
-                  <th scope="col">Variação</th>
-                  <th scope="col">Tendência</th>
-                </tr>
-              </thead>
-              <tbody id="priceTableBody">
-                <!-- Preenchido via JS com mock data -->
-              </tbody>
-            </table>
-          </div>
-
-          <!-- Calculadora de lucro -->
-          <div class="profit-calculator">
-            <h3>🧮 Calculadora de Lucro</h3>
-            <div class="calc-form">
-              <div class="form-group">
-                <label for="calcCrop">Cultura:</label>
-                <select id="calcCrop">
-                  <option value="Milho">🌽 Milho</option>
-                  <option value="Tomate">🍅 Tomate</option>
-                  <option value="Morango">🍓 Morango</option>
-                  <option value="Cenoura">🥕 Cenoura</option>
-                  <option value="Girassol">🌻 Girassol</option>
-                  <option value="Feijão">🫘 Feijão</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="calcBags">Sacas colhidas (estimativa):</label>
-                <input
-                  type="number"
-                  id="calcBags"
-                  placeholder="Ex: 200"
-                  min="0"
-                  max="99999"
-                />
-              </div>
-              <div class="form-group">
-                <label for="calcCost">Custo total (R$):</label>
-                <input
-                  type="number"
-                  id="calcCost"
-                  placeholder="Ex: 5000"
-                  min="0"
-                />
-              </div>
-            </div>
-
-            <div class="profit-result" id="profitResult" aria-live="polite">
-              <div class="profit-card">
-                <span class="profit-label">Receita Bruta</span>
-                <span class="profit-value" id="grossRevenue">R$ 0,00</span>
-              </div>
-              <div class="profit-card">
-                <span class="profit-label">Custos</span>
-                <span class="profit-value cost" id="totalCost">R$ 0,00</span>
-              </div>
-              <div class="profit-card highlight">
-                <span class="profit-label">💵 Lucro Líquido</span>
-                <span class="profit-value" id="netProfit">R$ 0,00</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </main>
-    </div>
-
-    <!-- ===================== RODAPÉ ===================== -->
-    <footer class="site-footer">
-      <p>
-        🌱 <strong>Org Plant</strong> — Projeto Agrinho &nbsp;|&nbsp;
-        Desenvolvido com 💚 para o produtor rural brasileiro
-      </p>
-    </footer>
-
-    <script src="js/main.js"></script>
-  </body>
 </html>

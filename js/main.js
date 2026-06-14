@@ -20,7 +20,7 @@ const marketData = [
   { crop: '🍅 Tomate',    price: 132.00, variation: -1.8,  trend: 'down' },
   { crop: '🍓 Morango',   price: 210.00, variation: +0.5,  trend: 'up'   },
   { crop: '🥕 Cenoura',   price: 68.00,  variation: 0.0,   trend: 'flat' },
-  { crop: '🌻 Girassol',  price: 145.00, variation: +3.1,  trend: 'up'   },
+  { crop: '🌱 Soja',  price: 145.00, variation: +3.1,  trend: 'up'   },
   { crop: '🫘 Feijão',    price: 320.00, variation: -0.9,  trend: 'down' },
 ];
 
@@ -149,7 +149,8 @@ function renderFieldGrid() {
     cell.classList.add('lot');
     if (lot.planted) {
       cell.classList.add('planted');
-      cell.textContent = lot.plant;
+      // AQUI: Usamos a lógica de imagem que combinamos
+      cell.innerHTML = `<img src="${lot.plantImg}" class="plant-icon"><span>${lot.name}</span>`;
     }
     cell.addEventListener('click', () => handleLotClick(lot.id));
     fieldGrid.appendChild(cell);
@@ -159,21 +160,33 @@ function renderFieldGrid() {
 
 function handleLotClick(id) {
   const lot = state.lots[id];
-  if (lot.planted && lot.plant === state.selectedPlant.emoji) {
-    lot.planted = false; lot.plant = null; lot.name = null;
+  // Mudamos a lógica de comparação para usar a imagem (plantImg)
+  if (lot.planted && lot.plantImg === state.selectedPlant.img) {
+    lot.planted = false; lot.plantImg = null; lot.name = null;
   } else {
-    lot.planted = true; lot.plant = state.selectedPlant.emoji; lot.name = state.selectedPlant.name;
+    lot.planted = true; 
+    lot.plantImg = state.selectedPlant.img; 
+    lot.name = state.selectedPlant.name;
   }
   renderFieldGrid();
   saveState();
 }
-
 function initPlantSelector() {
   plantBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       plantBtns.forEach((b) => b.classList.remove('active-plant'));
       btn.classList.add('active-plant');
-      state.selectedPlant = { emoji: btn.dataset.plant, name: btn.dataset.name };
+      
+      // Captura o elemento de imagem dentro do botão
+      const imgEl = btn.querySelector('img');
+      
+      if (imgEl) {
+        // Pega exatamente o caminho que está no HTML (ex: assets/tomate.jpg)
+        state.selectedPlant = { 
+          img: imgEl.getAttribute('src'), 
+          name: btn.dataset.name 
+        };
+      }
     });
   });
 }
@@ -195,25 +208,28 @@ function updateCounters() {
   statEmptyEl.textContent = state.totalLots - planted;
 }
 
-// ==========================================================
-// MÓDULO 5 — CLIMA
+// // ==========================================================
+// MÓDULO 5 — CLIMA (CORRIGIDO)
 // ==========================================================
 function initWeatherForm() {
-  weatherForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const crop = document.getElementById('cropSelect').value;
-    const date = document.getElementById('plantingDate').value;
-    if (!date) {
-      weatherResultEl.innerHTML = '<div class="weather-alert alert-warn">📅 Informe a data!</div>';
-    } else {
-      const alerts = climateAlerts[crop] || [];
-      weatherResultEl.innerHTML = alerts.map(a => `<div class="weather-alert alert-${a.type}">${a.icon} ${a.msg}</div>`).join('');
-    }
-    weatherResultEl.hidden = false;
-  });
+  const weatherForm = document.getElementById('weatherForm');
+  if (weatherForm) { // Verifica se o formulário existe no HTML
+    weatherForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const crop = document.getElementById('cropSelect').value;
+      const date = document.getElementById('plantingDate').value;
+      if (!date) {
+        weatherResultEl.innerHTML = '<div class="weather-alert">📅 Informe a data!</div>';
+      } else {
+        const alerts = climateAlerts[crop] || [];
+        weatherResultEl.innerHTML = alerts.length === 0 ? `<div>✅ Nenhuma restrição para ${crop}.</div>` : 
+                                    alerts.map(a => `<div>${a.icon} ${a.msg}</div>`).join('');
+      }
+      weatherResultEl.hidden = false;
+    });
+  }
 }
-
-// ==========================================================
+//==========================================================
 // MÓDULO 6 — MERCADO
 // ==========================================================
 function renderPriceTable() {
@@ -297,3 +313,25 @@ function init() {
 }
 
 document.addEventListener('DOMContentLoaded', init);
+
+const dropdownBtn = document.getElementById('dropdownBtn');
+const dropdownContent = document.getElementById('dropdownContent');
+const selectedText = document.getElementById('selectedText');
+
+// Alterna a abertura do menu
+dropdownBtn.addEventListener('click', () => {
+    dropdownContent.classList.toggle('show');
+});
+
+// Captura a escolha do item
+document.querySelectorAll('.dropdown-item').forEach(item => {
+    item.addEventListener('click', () => {
+        selectedText.innerHTML = item.innerHTML; // Atualiza o botão com a imagem e texto
+        dropdownContent.classList.remove('show'); // Fecha o menu
+        
+        // Dica: use o atributo 'data-value' para salvar no seu banco de dados
+        const valorEscolhido = item.getAttribute('data-value');
+        console.log("Cultura selecionada:", valorEscolhido);
+    });
+});
+

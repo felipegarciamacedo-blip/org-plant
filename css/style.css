@@ -941,3 +941,86 @@ body {
     animation-duration:  0.01ms !important;
   }
 }
+
+.panel-header-mercado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.sidebar-control {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f0fdf4; /* Verde bem claro */
+  border-radius: 8px;
+}
+
+.progress-bar, .progress-bar-total {
+  height: 8px;
+  background: #e0e0e0;
+  border-radius: 4px;
+  margin: 5px 0 10px 0;
+  overflow: hidden;
+}
+
+.progress-bar div { height: 100%; background: #4ade80; transition: width 0.5s; }
+.progress-bar-total div { height: 100%; background: #fbbf24; transition: width 0.5s; }
+
+.sustainability-status label { font-size: 0.85rem; font-weight: 600; }
+
+/* Seleciona qualquer imagem que esteja dentro de um lote (ajuste a classe se necessário) */
+.lote img {
+    max-width: 80%;    /* A imagem ocupa no máximo 80% da largura do lote */
+    max-height: 80%;   /* A imagem ocupa no máximo 80% da altura do lote */
+    width: auto;       /* Mantém a proporção original */
+    height: auto;      /* Mantém a proporção original */
+    display: block;    /* Remove espaços extras abaixo da imagem */
+    margin: 0 auto;    /* Centraliza a imagem no lote */
+}
+
+/* Controla o tamanho de todas as imagens que possuem a classe plant-icon */
+.plant-icon {
+    width: 30px;      /* Define uma largura fixa (ajuste se quiser maior ou menor) */
+    height: 30px;     /* Define uma altura fixa para manter o quadrado */
+    object-fit: cover; /* Garante que a imagem não fique esticada ou deformada */
+    vertical-align: middle; /* Alinha a imagem com o texto ao lado */
+    margin-right: 5px; /* Cria um pequeno espaço entre a imagem e o nome da planta */
+}
+
+.custom-dropdown {
+    position: relative;
+    width: 100%;
+    /* Altura e bordas iguais aos seus outros campos */
+    height: 45px; 
+    background: #fff;
+    border: 2px solid #dcdcdc; /* Ajuste a cor da borda para ficar igual à do campo de Data */
+    border-radius: 10px; /* Ajuste o arredondamento conforme o seu input de data */
+    padding: 0 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box; /* Importante para não quebrar o layout */
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    width: 100%;
+    background: #fff;
+    border: 1px solid #ccc;
+    z-index: 1000;
+    margin-top: 5px;
+}
+
+.dropdown-content.show { display: block; }
+
+.dropdown-item {
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.dropdown-item:hover { background: #e8f5e9; }
