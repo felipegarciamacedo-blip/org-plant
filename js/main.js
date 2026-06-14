@@ -138,20 +138,24 @@ function initTabs() {
 // ==========================================================
 function initLots() {
   state.lots = Array.from({ length: state.totalLots }, (_, i) => ({
-    id: i, planted: false, plant: null, name: null,
+    id: i, 
+    planted: false, 
+    plantImg: null, // Garanta que a propriedade exista desde o início
+    name: null
   }));
 }
-
 function renderFieldGrid() {
   fieldGrid.innerHTML = '';
   state.lots.forEach((lot) => {
     const cell = document.createElement('div');
     cell.classList.add('lot');
-    if (lot.planted) {
+    
+    // Verificação de segurança: só mostra a imagem se ela existir
+    if (lot.planted && lot.plantImg) {
       cell.classList.add('planted');
-      // AQUI: Usamos a lógica de imagem que combinamos
       cell.innerHTML = `<img src="${lot.plantImg}" class="plant-icon"><span>${lot.name}</span>`;
     }
+    
     cell.addEventListener('click', () => handleLotClick(lot.id));
     fieldGrid.appendChild(cell);
   });
@@ -194,7 +198,11 @@ function initPlantSelector() {
 function initClearField() {
   clearFieldBtn.addEventListener('click', () => {
     if (confirm('Limpar tudo?')) {
-      state.lots.forEach(l => { l.planted = false; l.plant = null; l.name = null; });
+      state.lots.forEach(l => { 
+        l.planted = false; 
+        l.plantImg = null; // Corrigido
+        l.name = null; 
+      });
       renderFieldGrid();
       saveState();
     }
